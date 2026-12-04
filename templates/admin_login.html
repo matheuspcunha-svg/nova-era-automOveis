@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login do Proprietário | Nova Era Motors</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .login-area {
+            min-height: 75vh;
+            display: grid;
+            place-items: center;
+            padding: 35px 16px;
+        }
+        .login-card {
+            width: min(440px, 100%);
+            padding: 34px;
+            border: 1px solid var(--borda);
+            border-radius: 16px;
+            background: linear-gradient(145deg, #1b1b1b, #101010);
+            box-shadow: 0 22px 60px rgba(0,0,0,.4);
+        }
+        .login-marca {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .login-marca strong {
+            display: block;
+            color: var(--dourado);
+            letter-spacing: .18em;
+            font-size: 1.15rem;
+        }
+        .login-marca span {
+            color: var(--cinza);
+            font-size: .75rem;
+            letter-spacing: .16em;
+        }
+        .login-card .campo { margin-bottom: 18px; }
+        .login-card .botao { width: 100%; margin-top: 8px; }
+        .login-voltar { display: block; text-align: center; margin-top: 22px; }
+    </style>
+</head>
+<body>
+    <main class="login-area">
+        <section class="login-card" aria-labelledby="titulo-login">
+            <div class="login-marca">
+                <strong>NOVA ERA</strong>
+                <span>MOTORS · ÁREA RESTRITA</span>
+            </div>
+
+            <h1 id="titulo-login" style="font-size: 1.8rem; text-align: center;">
+                Acesso do proprietário
+            </h1>
+            <p style="text-align: center;">
+                Entre com suas credenciais para gerenciar a concessionária.
+            </p>
+
+            {% with mensagens = get_flashed_messages(with_categories=true) %}
+                {% if mensagens %}
+                    {% for categoria, mensagem in mensagens %}
+                        <div class="mensagem {{ categoria }}" role="alert">
+                            {{ mensagem }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('admin_login') }}">
+                <div class="campo">
+                    <label for="usuario">Usuário</label>
+                    <input
+                        type="text"
+                        id="usuario"
+                        name="usuario"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="senha">Senha</label>
+                    <input
+                        type="password"
+                        id="senha"
+                        name="senha"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="botao">Entrar no painel</button>
+            </form>
+
+            <a class="login-voltar" href="{{ url_for('inicio') }}">
+                Voltar ao site
+            </a>
+        </section>
+    </main>
+</body>
+</html>

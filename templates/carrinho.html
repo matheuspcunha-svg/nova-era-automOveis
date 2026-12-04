@@ -1,0 +1,60 @@
+{% set titulo = 'Meu carrinho' %}
+{% include '_base_top.html' %}
+
+<section class="secao">
+
+    <span class="etiqueta">NOVA ERA MOTORS</span>
+    <h1>Meu carrinho</h1>
+    <p>Confira os veículos selecionados.</p>
+
+    {% if veiculos %}
+
+        {% for v in veiculos %}
+            <div class="painel">
+
+                <h3>{{ v.marca }} {{ v.modelo }}</h3>
+
+                <p>Ano: {{ v.ano }}</p>
+                <p>Cor: {{ v.cor or 'Não informada' }}</p>
+
+                <strong class="destaque">
+                    R$ {{ '{:,.2f}'.format(v.preco|float).replace(',', 'X').replace('.', ',').replace('X', '.') }}
+                </strong>
+
+                <form
+                    method="POST"
+                    action="{{ url_for('remover_carrinho', id_veiculo=v.id_veiculo) }}"
+                >
+                    <button type="submit" class="botao botao-secundario">
+                        Remover veículo
+                    </button>
+                </form>
+
+            </div>
+        {% endfor %}
+
+        <div class="painel">
+            <h2>
+                Total:
+                R$ {{ '{:,.2f}'.format(total|float).replace(',', 'X').replace('.', ',').replace('X', '.') }}
+            </h2>
+
+            <p>O pedido ainda não foi finalizado.</p>
+        </div>
+
+    {% else %}
+
+        <div class="painel">
+            <h3>Seu carrinho está vazio.</h3>
+            <p>Escolha um veículo para começar.</p>
+
+            <a href="{{ url_for('inicio') }}" class="botao">
+                Ver veículos
+            </a>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% include '_base_bottom.html' %}

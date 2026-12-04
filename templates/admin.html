@@ -1,0 +1,58 @@
+
+{% extends "base_admin.html" %}
+
+{% block titulo %}Painel Administrativo | Nova Era Motors{% endblock %}
+
+{% block titulo_pagina %}
+Painel administrativo
+{% endblock %}
+
+{% block conteudo %}
+
+<section class="boas-vindas">
+    <h2>Bem-vindo à área de gestão!</h2>
+
+    <p>
+        Aqui você pode administrar os clientes,
+        controlar os veículos disponíveis,
+        gerenciar funcionários, acompanhar vendas
+        e consultar mensagens recebidas pelo site.
+    </p>
+</section>
+
+<h3 class="secao-titulo">Acesso rápido</h3>
+
+<section class="atalhos">
+
+    <a href="{{ url_for('consultar_clientes') }}" class="atalho">
+        <h3>Clientes</h3>
+        <p>Consulte e gerencie os clientes cadastrados.</p>
+    </a>
+
+    <a href="{{ url_for('consultar_veiculos') }}" class="atalho">
+        <h3>Veículos e estoque</h3>
+        <p>Consulte os veículos cadastrados e o estoque.</p>
+    </a>
+
+    <a href="{{ url_for('consultar_funcionarios') }}" class="atalho">
+        <h3>Funcionários</h3>
+        <p>Gerencie os funcionários da concessionária.</p>
+    </a>
+
+    <a href="{{ url_for('consultar_vendas') }}" class="atalho">
+        <h3>Vendas</h3>
+        <p>Consulte e acompanhe as vendas realizadas.</p>
+    </a>
+
+    <a href="{{ url_for('consultar_contatos') }}" class="atalho">
+        <h3>Mensagens</h3>
+        <p>Visualize as mensagens enviadas pelo formulário de contato.</p>
+    </a>
+
+</section>
+
+<footer>
+    © 2026 Nova Era Motors — Excelência em cada detalhe.
+</footer>
+
+{% endblock %}

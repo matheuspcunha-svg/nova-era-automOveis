@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ marca }} | Nova Era Motors</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080808;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: #151515;
+            padding: 22px 8%;
+            border-bottom: 1px solid #c9a45c;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            color: #c9a45c;
+            font-size: 21px;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        header nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        header nav a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        header nav a:hover {
+            color: #c9a45c;
+        }
+
+        .titulo {
+            text-align: center;
+            padding: 65px 20px 35px;
+        }
+
+        .titulo h1 {
+            color: #c9a45c;
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .titulo p {
+            color: #bbb;
+        }
+
+        .catalogo {
+            width: 84%;
+            max-width: 1200px;
+            margin: 0 auto 70px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .veiculo {
+            background: #151515;
+            border: 1px solid #333;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .veiculo:hover {
+            border-color: #c9a45c;
+            transform: translateY(-5px);
+        }
+
+        .veiculo img {
+            width: 100%;
+            height: 190px;
+            object-fit: contain;
+            background: #fff;
+            padding: 10px;
+        }
+
+        .informacoes {
+            padding: 20px;
+        }
+
+        .informacoes h2 {
+            color: #c9a45c;
+            margin-bottom: 12px;
+        }
+
+        .informacoes p {
+            color: #ccc;
+            margin-bottom: 9px;
+            font-size: 14px;
+        }
+
+        .preco {
+            color: #efd18b !important;
+            font-size: 20px !important;
+            font-weight: bold;
+            margin: 18px 0 !important;
+        }
+
+        .botao {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: #c9a45c;
+            color: #080808;
+            border: none;
+            border-radius: 5px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .botao:hover {
+            background: #efd18b;
+        }
+
+        .botao-secundario {
+            background: transparent;
+            color: #c9a45c;
+            border: 1px solid #c9a45c;
+        }
+
+        .botao-secundario:hover {
+            background: #c9a45c;
+            color: #080808;
+        }
+
+        .vazio {
+            grid-column: 1 / -1;
+            text-align: center;
+            background: #151515;
+            padding: 45px 20px;
+            border: 1px solid #333;
+            border-radius: 10px;
+        }
+
+        .vazio h2 {
+            color: #c9a45c;
+            margin-bottom: 12px;
+        }
+
+        footer {
+            background: #151515;
+            border-top: 1px solid #333;
+            text-align: center;
+            padding: 25px;
+            color: #aaa;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+            }
+
+            .titulo h1 {
+                font-size: 28px;
+            }
+
+            .catalogo {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="{{ url_for('inicio') }}" class="logo">
+            NOVA ERA MOTORS
+        </a>
+
+        <nav>
+            <a href="{{ url_for('inicio') }}">Início</a>
+            <a href="{{ url_for('visualizar_carrinho') }}">Meu carrinho</a>
+            <a href="{{ url_for('formulario') }}">Contato</a>
+        </nav>
+    </header>
+
+    <section class="titulo">
+        <h1>Veículos {{ marca }}</h1>
+        <p>Encontre seu próximo carro na Nova Era Motors.</p>
+    </section>
+
+    <main class="catalogo">
+
+        {% if veiculos %}
+
+            {% for veiculo in veiculos %}
+
+                <article class="veiculo">
+
+                    <img
+                        src="{{ url_for('static', filename=veiculo.imagem) }}"
+                        alt="{{ veiculo.marca }} {{ veiculo.modelo }}"
+                    >
+
+                    <div class="informacoes">
+
+                        <h2>{{ veiculo.marca }} {{ veiculo.modelo }}</h2>
+
+                        <p><strong>Ano:</strong> {{ veiculo.ano }}</p>
+
+                        <p><strong>Cor:</strong> {{ veiculo.cor or 'Não informada' }}</p>
+
+                        <p>
+                            <strong>Quilometragem:</strong>
+                            {{ veiculo.quilometragem }} km
+                        </p>
+
+                        <p class="preco">
+                            R$ {{ "{:,.2f}".format(veiculo.preco).replace(",", "X").replace(".", ",").replace("X", ".") }}
+                        </p>
+
+                        <form
+                            action="{{ url_for('adicionar_carrinho', id_veiculo=veiculo.id_veiculo) }}"
+                            method="POST"
+                        >
+                            <button type="submit" class="botao">
+                                Adicionar ao carrinho
+                            </button>
+                        </form>
+
+                        <a
+                            href="{{ url_for('detalhe_veiculo', modelo=veiculo.marca ~ ' ' ~ veiculo.modelo) }}"
+                            class="botao botao-secundario"
+                        >
+                            Ver detalhes
+                        </a>
+
+                    </div>
+                </article>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="vazio">
+                <h2>Em breve, novidades!</h2>
+                <p>
+                    Ainda não temos veículos {{ marca }} disponíveis
+                    em nosso estoque.
+                </p>
+                <a href="{{ url_for('inicio') }}" class="botao">
+                    Voltar para a página inicial
+                </a>
+            </div>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        © 2026 Nova Era Motors — Excelência em cada detalhe.
+    </footer>
+
+</body>
+</html>

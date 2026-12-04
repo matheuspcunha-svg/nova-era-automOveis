@@ -1,0 +1,144 @@
+
+{% extends "base_admin.html" %}
+
+{% block titulo %}Clientes | Nova Era Motors{% endblock %}
+
+{% block titulo_pagina %}Clientes cadastrados{% endblock %}
+
+{% block conteudo %}
+
+<style>
+    .clientes-container {
+        width: 100%;
+    }
+
+    .clientes-topo {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .clientes-topo p {
+        color: #aaa;
+        margin-top: 5px;
+    }
+
+    .total-clientes {
+        background: #c9a45c;
+        color: #080808;
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-weight: bold;
+    }
+
+    .tabela-container {
+        width: 100%;
+        overflow-x: auto;
+        background: #151515;
+        border: 1px solid #333;
+        border-radius: 12px;
+    }
+
+    .tabela-clientes {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 750px;
+    }
+
+    .tabela-clientes th {
+        color: #c9a45c;
+        text-align: left;
+        padding: 17px;
+        border-bottom: 1px solid #444;
+        font-size: 13px;
+    }
+
+    .tabela-clientes td {
+        color: #eee;
+        padding: 16px;
+        border-bottom: 1px solid #292929;
+        font-size: 14px;
+    }
+
+    .tabela-clientes tr:hover {
+        background: #202020;
+    }
+
+    .sem-clientes {
+        text-align: center;
+        padding: 40px;
+        color: #aaa;
+    }
+
+    .mensagem-erro {
+        background: #3a1717;
+        color: #ffb3b3;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+</style>
+
+<div class="clientes-container">
+
+    <div class="clientes-topo">
+        <div>
+            <h2>Lista de clientes</h2>
+            <p>Consulte os clientes cadastrados no sistema.</p>
+        </div>
+
+        <div class="total-clientes">
+            Total: {{ clientes|length }}
+        </div>
+    </div>
+
+    {% if erro %}
+        <div class="mensagem-erro">
+            {{ erro }}
+        </div>
+    {% endif %}
+
+    <div class="tabela-container">
+        <table class="tabela-clientes">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>CPF</th>
+                    <th>Telefone</th>
+                    <th>E-mail</th>
+                    <th>Endereço</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for cliente in clientes %}
+                    <tr>
+                        <td>{{ cliente.id_cliente }}</td>
+                        <td>{{ cliente.nome }}</td>
+                        <td>{{ cliente.cpf }}</td>
+                        <td>{{ cliente.telefone }}</td>
+                        <td>{{ cliente.email }}</td>
+                        <td>{{ cliente.endereco }}</td>
+                    </tr>
+
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="sem-clientes">
+                            Nenhum cliente cadastrado.
+                        </td>
+                    </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}
