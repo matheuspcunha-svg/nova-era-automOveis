@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block titulo %}Administração | Nova Era Motors{% endblock %}</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #080808;
+            color: #fff;
+        }
+
+        /* BARRA LATERAL FIXA */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            height: 100vh;
+            background: #151515;
+            border-right: 1px solid #333;
+            padding: 30px 18px;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo h1 {
+            color: #c9a45c;
+            font-size: 23px;
+            letter-spacing: 3px;
+        }
+
+        .logo p {
+            color: #ddd;
+            font-size: 11px;
+            letter-spacing: 5px;
+            margin-top: 5px;
+        }
+
+        .menu-titulo {
+            color: #777;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin: 10px 12px 15px;
+        }
+
+        .menu a {
+            display: block;
+            color: #ccc;
+            text-decoration: none;
+            padding: 14px 13px;
+            margin-bottom: 7px;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .menu a:hover {
+            background: #292929;
+            color: #c9a45c;
+        }
+
+        .menu a.ativo {
+            background: #30291e;
+            color: #efd18b;
+            border-left: 3px solid #c9a45c;
+        }
+
+        .menu-inferior {
+            margin-top: auto;
+            border-top: 1px solid #333;
+            padding-top: 15px;
+        }
+
+        .menu-inferior a {
+            display: block;
+            color: #c9a45c;
+            text-decoration: none;
+            padding: 12px;
+            font-size: 14px;
+        }
+
+        /* ÁREA DE CONTEÚDO */
+        .conteudo {
+            margin-left: 250px;
+            min-height: 100vh;
+            padding: 35px;
+        }
+
+        .cabecalho {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #333;
+        }
+
+        .cabecalho h2 {
+            color: #efd18b;
+            font-size: 26px;
+        }
+
+        .cabecalho p {
+            color: #999;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .conteudo-principal {
+            width: 100%;
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                min-height: auto;
+            }
+
+            .menu {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 5px;
+            }
+
+            .menu-titulo {
+                grid-column: 1 / -1;
+            }
+
+            .menu-inferior {
+                margin-top: 15px;
+            }
+
+            .conteudo {
+                margin-left: 0;
+                padding: 22px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>NOVA ERA</h1>
+            <p>MOTORS</p>
+        </div>
+
+        <p class="menu-titulo">GERENCIAMENTO</p>
+
+        <nav class="menu">
+
+            <a href="{{ url_for('admin') }}"
+               class="{% if request.endpoint == 'admin' %}ativo{% endif %}">
+                ▦ Visão geral
+            </a>
+
+            <a href="{{ url_for('consultar_clientes') }}"
+               class="{% if request.endpoint == 'consultar_clientes' %}ativo{% endif %}">
+                ♙ Clientes
+            </a>
+
+            <a href="{{ url_for('consultar_veiculos') }}"
+               class="{% if request.endpoint == 'consultar_veiculos' %}ativo{% endif %}">
+                ▣ Veículos e estoque
+            </a>
+
+            <a href="{{ url_for('consultar_funcionarios') }}"
+               class="{% if request.endpoint == 'consultar_funcionarios' %}ativo{% endif %}">
+                ♧ Funcionários
+            </a>
+
+            <a href="{{ url_for('consultar_vendas') }}"
+               class="{% if request.endpoint == 'consultar_vendas' %}ativo{% endif %}">
+                ▤ Vendas
+            </a>
+
+            <a href="{{ url_for('consultar_contatos') }}"
+               class="{% if request.endpoint == 'consultar_contatos' %}ativo{% endif %}">
+                ✉ Mensagens
+            </a>
+
+        </nav>
+
+        <div class="menu-inferior">
+            <a href="{{ url_for('inicio') }}">← Voltar ao site</a>
+        </div>
+        <form action="{{ url_for('admin_logout') }}" method="POST">
+    <button type="submit">↪ Sair da conta</button>
+</form>
+
+    </aside>
+
+    <main class="conteudo">
+
+        <header class="cabecalho">
+            <h2>{% block titulo_pagina %}Painel administrativo{% endblock %}</h2>
+            <p>Nova Era Motors — Área restrita</p>
+        </header>
+
+        <section class="conteudo-principal">
+            {% block conteudo %}
+            {% endblock %}
+        </section>
+
+    </main>
+
+</body>
+</html>

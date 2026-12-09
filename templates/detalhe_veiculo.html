@@ -1,0 +1,67 @@
+
+{% set titulo = veiculo.marca ~ ' ' ~ veiculo.modelo %}
+{% include '_base_top.html' %}
+
+<main class="secao detalhe-veiculo">
+
+    <a href="{{ url_for('inicio') }}" class="botao botao-secundario">
+        ← Voltar
+    </a>
+
+    <div class="detalhe-grid">
+
+        <div class="detalhe-imagem">
+            <img
+                src="{{ url_for('static', filename=imagem) }}"
+                alt="{{ veiculo.marca }} {{ veiculo.modelo }}"
+            />
+        </div>
+
+        <div class="detalhe-informacoes">
+
+            <span class="etiqueta">NOVA ERA MOTORS</span>
+
+            <h1>{{ veiculo.marca }} {{ veiculo.modelo }}</h1>
+
+            <h2 class="destaque">
+                R$ {{ '{:,.2f}'.format(veiculo.preco|float).replace(',', 'X').replace('.', ',').replace('X', '.') }}
+            </h2>
+
+            <h3>Informações do veículo</h3>
+
+            <ul>
+                <li><strong>Ano:</strong> {{ veiculo.ano }}</li>
+                <li><strong>Cor:</strong> {{ veiculo.cor or 'Não informada' }}</li>
+                <li><strong>Quilometragem:</strong> {{ veiculo.quilometragem or 0 }} km</li>
+                <li><strong>Placa:</strong> {{ veiculo.placa }}</li>
+                <li><strong>Status:</strong> Disponível</li>
+            </ul>
+
+            <p>
+                Escolha seu próximo veículo com a qualidade e confiança
+                da Nova Era Motors.
+            </p>
+
+            <!-- BOTÃO ADICIONAR AO CARRINHO -->
+            <form
+                method="POST"
+                action="{{ url_for('adicionar_carrinho', id_veiculo=veiculo.id_veiculo) }}"
+            >
+                <button type="submit" class="botao">
+                    🛒 Adicionar ao carrinho
+                </button>
+            </form>
+
+            <!-- BOTÃO TENHO INTERESSE -->
+            <a
+                href="{{ url_for('formulario', veiculo=veiculo.marca ~ ' ' ~ veiculo.modelo) }}"
+                class="botao botao-secundario"
+            >
+                Tenho interesse
+            </a>
+
+        </div>
+    </div>
+</main>
+
+{% include '_base_bottom.html' %}

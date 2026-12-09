@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Painel Administrativo | Nova Era Motors</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #080808;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* MENU LATERAL */
+
+        .sidebar {
+            width: 250px;
+            background: #151515;
+            border-right: 1px solid #333;
+            padding: 30px 18px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .logo h1 {
+            color: #c9a45c;
+            font-size: 23px;
+            letter-spacing: 3px;
+        }
+
+        .logo p {
+            color: #ddd;
+            font-size: 11px;
+            letter-spacing: 5px;
+            margin-top: 5px;
+        }
+
+        .menu-titulo {
+            color: #777;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin: 10px 12px 15px;
+        }
+
+        .menu a {
+            display: block;
+            color: #ccc;
+            text-decoration: none;
+            padding: 14px 13px;
+            margin-bottom: 7px;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .menu a:hover {
+            background: #292929;
+            color: #c9a45c;
+        }
+
+        .menu a.ativo {
+            background: #30291e;
+            color: #efd18b;
+            border-left: 3px solid #c9a45c;
+        }
+
+        .menu-inferior {
+            margin-top: auto;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+        }
+
+        .menu-inferior a {
+            display: block;
+            color: #c9a45c;
+            text-decoration: none;
+            padding: 12px;
+            font-size: 14px;
+        }
+
+        /* CONTEÚDO */
+
+        .conteudo {
+            flex: 1;
+            padding: 35px;
+            min-width: 0;
+        }
+
+        .topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .topo h2 {
+            font-size: 26px;
+            color: #efd18b;
+        }
+
+        .topo p {
+            color: #999;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .usuario {
+            color: #c9a45c;
+            border: 1px solid #444;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .boas-vindas {
+            background: linear-gradient(120deg, #191919, #29231a);
+            border: 1px solid #59472b;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .boas-vindas h3 {
+            color: #efd18b;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .boas-vindas p {
+            color: #ccc;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .secao-titulo {
+            color: #fff;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .atalhos {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .atalho {
+            background: #151515;
+            border: 1px solid #333;
+            border-radius: 9px;
+            padding: 22px;
+            text-decoration: none;
+            color: #fff;
+            transition: 0.3s;
+        }
+
+        .atalho:hover {
+            border-color: #c9a45c;
+            transform: translateY(-3px);
+        }
+
+        .atalho h3 {
+            color: #c9a45c;
+            margin-bottom: 10px;
+            font-size: 17px;
+        }
+
+        .atalho p {
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #777;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* CELULAR */
+
+        @media (max-width: 700px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .logo {
+                margin-bottom: 20px;
+            }
+
+            .menu {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 5px;
+            }
+
+            .menu-titulo {
+                grid-column: 1 / -1;
+            }
+
+            .menu-inferior {
+                margin-top: 15px;
+            }
+
+            .conteudo {
+                padding: 22px 16px;
+            }
+
+            .atalhos {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>NOVA ERA</h1>
+            <p>MOTORS</p>
+        </div>
+
+        <p class="menu-titulo">GERENCIAMENTO</p>
+
+        <nav class="menu">
+
+            <a href="/admin" class="ativo">
+                ▦ Painel inicial
+            </a>
+
+            <a href="{{ url_for('consultar_clientes') }}">
+                ♙ Clientes
+            </a>
+
+            <a href="{{ url_for('consultar_veiculos') }}">
+                ▣ Veículos e estoque
+            </a>
+
+            <a href="{{ url_for('consultar_funcionarios') }}">
+                ♧ Funcionários
+            </a>
+
+            <a href="{{ url_for('consultar_vendas') }}">
+                ▤ Vendas
+            </a>
+
+            <a href="{{ url_for('consultar_contatos') }}">
+                ✉ Mensagens
+            </a>
+
+        </nav>
+
+        <div class="menu-inferior">
+            <a href="{{ url_for('inicio') }}">
+                ← Voltar ao site
+            </a>
+
+            <a href="/admin/logout">
+                ↪ Sair da conta
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="conteudo">
+
+        <header class="topo">
+            <div>
+                <h2>Painel administrativo</h2>
+                <p>Gerenciamento da Nova Era Motors</p>
+            </div>
+
+            <div class="usuario">
+                Administrador
+            </div>
+        </header>
+
+        <section class="boas-vindas">
+
+            <h3>Bem-vindo à área de gestão!</h3>
+
+            <p>
+                Aqui você pode administrar os clientes,
+                controlar os veículos disponíveis,
+                gerenciar funcionários, acompanhar vendas
+                e consultar mensagens recebidas pelo site.
+            </p>
+
+        </section>
+
+        <h3 class="secao-titulo">
+            Acesso rápido
+        </h3>
+
+        <section class="atalhos">
+
+            <a href="{{ url_for('consultar_clientes') }}"
+               class="atalho">
+                <h3>Clientes</h3>
+                <p>Consulte e gerencie os clientes cadastrados.</p>
+            </a>
+
+            <a href="{{ url_for('consultar_veiculos') }}"
+               class="atalho">
+                <h3>Veículos e estoque</h3>
+                <p>Consulte os veículos cadastrados e o estoque.</p>
+            </a>
+
+            <a href="{{ url_for('consultar_funcionarios') }}"
+               class="atalho">
+                <h3>Funcionários</h3>
+                <p>Gerencie os funcionários da concessionária.</p>
+            </a>
+
+            <a href="{{ url_for('consultar_vendas') }}"
+               class="atalho">
+                <h3>Vendas</h3>
+                <p>Consulte e acompanhe as vendas realizadas.</p>
+            </a>
+
+            <a href="{{ url_for('consultar_contatos') }}"
+               class="atalho">
+                <h3>Mensagens</h3>
+                <p>Visualize as mensagens enviadas pelo formulário de contato.</p>
+            </a>
+
+        </section>
+
+        <footer>
+            © 2026 Nova Era Motors — Excelência em cada detalhe.
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

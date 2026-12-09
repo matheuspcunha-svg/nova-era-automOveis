@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sistema Escola - Nova Era Motors</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <main class="escola-container">
+
+        <header class="escola-cabecalho">
+            <h1>Sistema Escola</h1>
+            <p>Cadastro e gerenciamento de alunos</p>
+        </header>
+
+        <!-- FORMULÁRIO DE CADASTRO -->
+        <section class="escola-card">
+
+            <h2>Cadastrar aluno</h2>
+
+            <form id="formCadastro">
+
+                <div class="escola-campo">
+                    <label for="nome">Nome:</label>
+                    <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        placeholder="Digite o nome do aluno"
+                        required
+                    >
+                </div>
+
+                <div class="escola-campo">
+                    <label for="email">E-mail:</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Digite o e-mail"
+                        required
+                    >
+                </div>
+
+                <div class="escola-campo">
+                    <label for="curso">Curso:</label>
+
+                    <select id="curso" name="curso" required>
+                        <option value="">Selecione um curso</option>
+                        <option value="Desenvolvimento de Sistemas">
+                            Desenvolvimento de Sistemas
+                        </option>
+                        <option value="Informática">
+                            Informática
+                        </option>
+                        <option value="Redes de Computadores">
+                            Redes de Computadores
+                        </option>
+                    </select>
+                </div>
+
+                <button type="submit">
+                    Cadastrar aluno
+                </button>
+
+            </form>
+
+            <div id="mensagemCadastro"
+                 class="escola-mensagem"
+                 aria-live="polite">
+            </div>
+
+        </section>
+
+
+        <!-- ÁREA DE EXCLUSÃO -->
+        <section class="escola-card">
+
+            <h2>Excluir aluno</h2>
+
+            <form id="formExclusao">
+
+                <div class="escola-campo">
+                    <label for="idAluno">ID do aluno:</label>
+
+                    <input
+                        type="number"
+                        id="idAluno"
+                        name="idAluno"
+                        placeholder="Digite o ID do aluno"
+                        min="1"
+                        step="1"
+                        required
+                    >
+                </div>
+
+                <button type="submit">
+                    Excluir aluno
+                </button>
+
+            </form>
+
+            <div id="mensagemExclusao"
+                 class="escola-mensagem"
+                 aria-live="polite">
+            </div>
+
+        </section>
+
+        <footer class="escola-rodape">
+            <p>Atividade de Programação Back-End</p>
+            <a href="/">Voltar para Nova Era Motors</a>
+        </footer>
+
+    </main>
+
+    <!-- JAVASCRIPT EXTERNO -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
