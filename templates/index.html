@@ -1,0 +1,902 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0b0b">
+
+    <meta name="description"
+          content="Conheça a Nova Era Motors. Veículos selecionados, atendimento personalizado e opções para encontrar seu próximo carro.">
+
+    <title>Nova Era Motors | Seu próximo carro começa aqui</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <a href="#conteudo-principal" class="pular-conteudo">
+        Pular para o conteúdo
+    </a>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+        <div class="container cabecalho-conteudo">
+
+            <a href="#inicio" class="marca"
+               aria-label="Nova Era Motors - Início">
+
+                <span class="marca-simbolo">
+                    <img src="{{ url_for('static', filename='Imagens/NVE.png') }}"
+                         alt="Logotipo oficial da Nova Era Motors">
+                </span>
+
+                <span class="marca-texto">
+                    <strong>NOVA ERA</strong>
+                    <small>MOTORS</small>
+                </span>
+
+            </a>
+
+            <nav class="navegacao" aria-label="Navegação principal">
+                <a href="#inicio">Início</a>
+                <a href="#veiculos">Veículos</a>
+                <a href="#sobre">Sobre nós</a>
+                <a href="#servicos">Serviços</a>
+                <a href="#contato">Contato</a>
+                <a href="{{ url_for('consultar_clientes') }}">Clientes</a>
+                <a href="{{ url_for('visualizar_carrinho') }}">🛒 Meu carrinho</a>
+            </nav>
+
+            <a class="botao botao-pequeno"
+               href="{{ url_for('formulario') }}">
+                Fale conosco
+            </a>
+
+        </div>
+    </header>
+
+    <main id="conteudo-principal">
+
+        <!-- ÁREA DE GESTÃO -->
+        <section class="secao" id="gestao">
+            <div class="container">
+
+                <span class="etiqueta">ÁREA DE GESTÃO</span>
+
+                <h2>Gerencie os cadastros</h2>
+
+                <p>
+                    Acesse os formulários e consulte os dados registrados
+                    no banco de dados.
+                </p>
+
+                <div class="atalhos">
+
+                    <a href="{{ url_for('cadastrar_cliente') }}">
+                        <strong>Clientes</strong>
+                        Cadastrar cliente
+                    </a>
+
+                    <a href="{{ url_for('consultar_clientes') }}">
+                        <strong>Consultar clientes</strong>
+                        Ver registros
+                    </a>
+
+                    <a href="{{ url_for('cadastrar_veiculo') }}">
+                        <strong>Veículos</strong>
+                        Cadastrar veículo
+                    </a>
+
+                    <a href="{{ url_for('consultar_veiculos') }}">
+                        <strong>Estoque</strong>
+                        Consultar veículos
+                    </a>
+
+                    <a href="{{ url_for('cadastrar_funcionario') }}">
+                        <strong>Funcionários</strong>
+                        Cadastrar funcionário
+                    </a>
+
+                    <a href="{{ url_for('consultar_funcionarios') }}">
+                        <strong>Equipe</strong>
+                        Consultar funcionários
+                    </a>
+
+                    <a href="{{ url_for('cadastrar_venda') }}">
+                        <strong>Vendas</strong>
+                        Registrar venda
+                    </a>
+
+                    <a href="{{ url_for('consultar_vendas') }}">
+                        <strong>Relatório de vendas</strong>
+                        Consultar vendas
+                    </a>
+
+                    <a href="{{ url_for('consultar_contatos') }}">
+                        <strong>Mensagens</strong>
+                        Ver contatos recebidos
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- DESTAQUE PRINCIPAL -->
+        <section class="hero" id="inicio">
+            <div class="container hero-conteudo">
+
+                <span class="etiqueta">
+                    EXCLUSIVIDADE • QUALIDADE • CONFIANÇA
+                </span>
+
+                <h1>
+                    Seu próximo carro.<br>
+                    <span>Uma nova experiência.</span>
+                </h1>
+
+                <p>
+                    Descubra veículos selecionados, atendimento personalizado
+                    e uma experiência de compra pensada para você.
+                </p>
+
+                <div class="hero-acoes">
+
+                    <a href="#veiculos" class="botao">
+                        Explorar veículos
+                        <span aria-hidden="true">↗</span>
+                    </a>
+
+                    <a href="#sobre" class="botao botao-secundario">
+                        Conheça a Nova Era
+                    </a>
+
+                </div>
+
+                <div class="hero-detalhes">
+
+                    <div>
+                        <strong>01</strong>
+                        <span>Atendimento personalizado</span>
+                    </div>
+
+                    <div>
+                        <strong>02</strong>
+                        <span>Veículos selecionados</span>
+                    </div>
+
+                    <div>
+                        <strong>03</strong>
+                        <span>Suporte na negociação</span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CATÁLOGO DE VEÍCULOS -->
+        <section class="secao" id="veiculos">
+            <div class="container">
+
+                <div class="secao-cabecalho">
+
+                    <div>
+                        <span class="etiqueta">NOSSO CATÁLOGO</span>
+
+                        <h2>
+                            Encontre o seu próximo
+                            <span class="destaque">carro</span>
+                        </h2>
+
+                        <p>
+                            Confira alguns dos modelos em destaque na Nova Era.
+                        </p>
+                    </div>
+
+                    <a href="#contato" class="link-dourado">
+                        Consultar opções
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                </div>
+
+                <div class="grade-carros">
+
+                    <!-- VOLVO EX30 -->
+                    <article class="cartao-carro">
+
+                        <div class="carro-imagem">
+                            <span class="carro-etiqueta">ELÉTRICO</span>
+
+                            <img src="{{ url_for('static', filename='Imagens/volvo.webp') }}"
+                                 alt="Volvo EX30"
+                                 loading="lazy">
+                        </div>
+
+                        <div class="carro-info">
+
+                            <span class="carro-categoria">SUV • VOLVO</span>
+                            <h3>Volvo EX30</h3>
+
+                            <p class="carro-descricao">
+                                Design contemporâneo, tecnologia e motorização elétrica.
+                            </p>
+
+                            <div class="carro-dados">
+                                <span>Potência</span>
+                                <strong>Até 272 cv*</strong>
+                                <span>Motorização</span>
+                                <strong>Elétrica</strong>
+                            </div>
+
+                            <div class="carro-rodape">
+                                <div>
+                                    <small>Preço anunciado</small>
+                                    <p class="preco">R$ 295.950,00</p>
+                                </div>
+                            </div>
+
+                            <div class="carro-acoes">
+
+                                {% if ids_veiculos.get('Volvo EX30') %}
+                                <form action="{{ url_for('adicionar_carrinho', id_veiculo=ids_veiculos.get('Volvo EX30')) }}"
+                                      method="POST">
+                                    <button type="submit" class="botao botao-largo">
+                                         Adicionar ao carrinho
+                                    </button>
+                                </form>
+                                {% else %}
+                                <button type="button" class="botao botao-largo" disabled>
+                                    Veículo indisponível
+                                </button>
+                                {% endif %}
+
+                                <a class="botao botao-largo botao-secundario"
+                                   href="{{ url_for('formulario', veiculo='Volvo EX30') }}">
+                                    Tenho interesse ↗
+                                </a>
+
+                            </div>
+
+                        </div>
+                    </article>
+
+                    <!-- TOYOTA COROLLA -->
+                    <article class="cartao-carro">
+
+                        <div class="carro-imagem">
+                            <span class="carro-etiqueta">CONFORTO</span>
+
+                            <img src="{{ url_for('static', filename='Imagens/toyota.webp') }}"
+                                 alt="Toyota Corolla"
+                                 loading="lazy">
+                        </div>
+
+                        <div class="carro-info">
+
+                            <span class="carro-categoria">SEDÃ • TOYOTA</span>
+                            <h3>Toyota Corolla</h3>
+
+                            <p class="carro-descricao">
+                                Conforto, tecnologia e praticidade para o dia a dia.
+                            </p>
+
+                            <div class="carro-dados">
+                                <span>Potência</span>
+                                <strong>175 cv*</strong>
+                                <span>Motorização</span>
+                                <strong>2.0 Flex*</strong>
+                            </div>
+
+                            <div class="carro-rodape">
+                                <div>
+                                    <small>Preço anunciado</small>
+                                    <p class="preco">R$ 131.800,00</p>
+                                </div>
+                            </div>
+
+                            <div class="carro-acoes">
+
+                                {% if ids_veiculos.get('Toyota Corolla') %}
+                                <form action="{{ url_for('adicionar_carrinho', id_veiculo=ids_veiculos.get('Toyota Corolla')) }}"
+                                      method="POST">
+                                    <button type="submit" class="botao botao-largo">
+                                         Adicionar ao carrinho
+                                    </button>
+                                </form>
+                                {% else %}
+                                <button type="button" class="botao botao-largo" disabled>
+                                    Veículo indisponível
+                                </button>
+                                {% endif %}
+
+                                <a class="botao botao-largo botao-secundario"
+                                   href="{{ url_for('formulario', veiculo='Toyota Corolla') }}">
+                                    Tenho interesse ↗
+                                </a>
+
+                            </div>
+
+                        </div>
+                    </article>
+
+                    <!-- VOLKSWAGEN NIVUS GTS -->
+                    <article class="cartao-carro">
+
+                        <div class="carro-imagem">
+                            <span class="carro-etiqueta">ESPORTIVO</span>
+
+                            <img src="{{ url_for('static', filename='Imagens/nivusgts.webp') }}"
+                                 alt="Volkswagen Nivus GTS"
+                                 loading="lazy">
+                        </div>
+
+                        <div class="carro-info">
+
+                            <span class="carro-categoria">SUV • VOLKSWAGEN</span>
+                            <h3>Volkswagen Nivus GTS</h3>
+
+                            <p class="carro-descricao">
+                                Estilo esportivo com tecnologia e personalidade.
+                            </p>
+
+                            <div class="carro-dados">
+                                <span>Potência</span>
+                                <strong>150 cv*</strong>
+                                <span>Motorização</span>
+                                <strong>1.4 TSI*</strong>
+                            </div>
+
+                            <div class="carro-rodape">
+                                <div>
+                                    <small>Preço anunciado</small>
+                                    <p class="preco">R$ 130.000,00</p>
+                                </div>
+                            </div>
+
+                            <div class="carro-acoes">
+
+                                {% if ids_veiculos.get('Volkswagen Nivus GTS') %}
+                                <form action="{{ url_for('adicionar_carrinho', id_veiculo=ids_veiculos.get('Volkswagen Nivus GTS')) }}"
+                                      method="POST">
+                                    <button type="submit" class="botao botao-largo">
+                                         Adicionar ao carrinho
+                                    </button>
+                                </form>
+                                {% else %}
+                                <button type="button" class="botao botao-largo" disabled>
+                                    Veículo indisponível
+                                </button>
+                                {% endif %}
+
+                                <a class="botao botao-largo botao-secundario"
+                                   href="{{ url_for('formulario', veiculo='Volkswagen Nivus GTS') }}">
+                                    Tenho interesse ↗
+                                </a>
+
+                            </div>
+
+                        </div>
+                    </article>
+
+                    <!-- CHEVROLET TRACKER -->
+                    <article class="cartao-carro">
+
+                        <div class="carro-imagem">
+                            <span class="carro-etiqueta">VERSATILIDADE</span>
+
+                            <img src="{{ url_for('static', filename='Imagens/chevrolet.webp') }}"
+                                 alt="Chevrolet Tracker"
+                                 loading="lazy">
+                        </div>
+
+                        <div class="carro-info">
+
+                            <span class="carro-categoria">SUV • CHEVROLET</span>
+                            <h3>Chevrolet Tracker</h3>
+
+                            <p class="carro-descricao">
+                                Um SUV com proposta moderna para diferentes trajetos.
+                            </p>
+
+                            <div class="carro-dados">
+                                <span>Potência</span>
+                                <strong>Até 141 cv*</strong>
+                                <span>Motorização</span>
+                                <strong>Turbo*</strong>
+                            </div>
+
+                            <div class="carro-rodape">
+                                <div>
+                                    <small>Preço anunciado</small>
+                                    <p class="preco">R$ 115.000,00</p>
+                                </div>
+                            </div>
+
+                            <div class="carro-acoes">
+
+                                {% if ids_veiculos.get('Chevrolet Tracker') %}
+                                <form action="{{ url_for('adicionar_carrinho', id_veiculo=ids_veiculos.get('Chevrolet Tracker')) }}"
+                                      method="POST">
+                                    <button type="submit" class="botao botao-largo">
+                                         Adicionar ao carrinho
+                                    </button>
+                                </form>
+                                {% else %}
+                                <button type="button" class="botao botao-largo" disabled>
+                                    Veículo indisponível
+                                </button>
+                                {% endif %}
+
+                                <a class="botao botao-largo botao-secundario"
+                                   href="{{ url_for('formulario', veiculo='Chevrolet Tracker') }}">
+                                    Tenho interesse ↗
+                                </a>
+
+                            </div>
+
+                        </div>
+                    </article>
+
+                    <!-- BMW 320i M SPORT -->
+                    <article class="cartao-carro">
+
+                        <div class="carro-imagem">
+                            <span class="carro-etiqueta">PREMIUM</span>
+
+                            <img src="{{ url_for('static', filename='Imagens/bmw.webp') }}"
+                                 alt="BMW 320i M Sport"
+                                 loading="lazy">
+                        </div>
+
+                        <div class="carro-info">
+
+                            <span class="carro-categoria">SEDÃ • BMW</span>
+                            <h3>BMW 320i M Sport</h3>
+
+                            <p class="carro-descricao">
+                                Performance refinada, luxo e sofisticação.
+                            </p>
+
+                            <div class="carro-dados">
+                                <span>Potência</span>
+                                <strong>184 cv*</strong>
+                                <span>Motorização</span>
+                                <strong>2.0 Turbo</strong>
+                            </div>
+
+                            <div class="carro-rodape">
+                                <div>
+                                    <small>Preço anunciado</small>
+                                    <p class="preco">R$ 315.000,00</p>
+                                </div>
+                            </div>
+
+                            <div class="carro-acoes">
+
+                                {% if ids_veiculos.get('BMW 320i M Sport') %}
+                                <form action="{{ url_for('adicionar_carrinho', id_veiculo=ids_veiculos.get('BMW 320i M Sport')) }}"
+                                      method="POST">
+                                    <button type="submit" class="botao botao-largo">
+                                         Adicionar ao carrinho
+                                    </button>
+                                </form>
+                                {% else %}
+                                <button type="button" class="botao botao-largo" disabled>
+                                    Veículo indisponível
+                                </button>
+                                {% endif %}
+
+                                <a class="botao botao-largo botao-secundario"
+                                   href="{{ url_for('formulario', veiculo='BMW 320i M Sport') }}">
+                                    Tenho interesse ↗
+                                </a>
+
+                            </div>
+
+                        </div>
+                    </article>
+
+                    <!-- JEEP COMPASS LIMITED -->
+                    <article class="cartao-carro">
+
+                        <div class="carro-imagem">
+                            <span class="carro-etiqueta">OFF-ROAD</span>
+
+                            <img src="{{ url_for('static', filename='Imagens/jeep.webp') }}"
+                                 alt="Jeep Compass Limited"
+                                 loading="lazy">
+                        </div>
+
+                        <div class="carro-info">
+
+                            <span class="carro-categoria">SUV • JEEP</span>
+                            <h3>Jeep Compass Limited</h3>
+
+                            <p class="carro-descricao">
+                                Tecnologia embarcada, espaço interno e robustez.
+                            </p>
+
+                            <div class="carro-dados">
+                                <span>Potência</span>
+                                <strong>185 cv*</strong>
+                                <span>Motorização</span>
+                                <strong>T270 Flex</strong>
+                            </div>
+
+                            <div class="carro-rodape">
+                                <div>
+                                    <small>Preço anunciado</small>
+                                    <p class="preco">R$ 189.900,00</p>
+                                </div>
+                            </div>
+
+                            <div class="carro-acoes">
+
+                                {% if ids_veiculos.get('Jeep Compass Limited') %}
+                                <form action="{{ url_for('adicionar_carrinho', id_veiculo=ids_veiculos.get('Jeep Compass Limited')) }}"
+                                      method="POST">
+                                    <button type="submit" class="botao botao-largo">
+                                         Adicionar ao carrinho
+                                    </button>
+                                </form>
+                                {% else %}
+                                <button type="button" class="botao botao-largo" disabled>
+                                    Veículo indisponível
+                                </button>
+                                {% endif %}
+
+                                <a class="botao botao-largo botao-secundario"
+                                   href="{{ url_for('formulario', veiculo='Jeep Compass Limited') }}">
+                                    Tenho interesse ↗
+                                </a>
+
+                            </div>
+
+                        </div>
+                    </article>
+
+                    <!-- PORSCHE MACAN -->
+                    <article class="cartao-carro">
+
+                        <div class="carro-imagem">
+                            <span class="carro-etiqueta">LUXO</span>
+
+                            <img src="{{ url_for('static', filename='Imagens/porsche.webp') }}"
+                                 alt="Porsche Macan"
+                                 loading="lazy">
+                        </div>
+
+                        <div class="carro-info">
+
+                            <span class="carro-categoria">SUV ESPORTIVO • PORSCHE</span>
+                            <h3>Porsche Macan</h3>
+
+                            <p class="carro-descricao">
+                                Um SUV dinâmico com estilo esportivo e exclusivo.
+                            </p>
+
+                            <div class="carro-dados">
+                                <span>Potência</span>
+                                <strong>265 cv*</strong>
+                                <span>Motorização</span>
+                                <strong>2.0 Turbo</strong>
+                            </div>
+
+                            <div class="carro-rodape">
+                                <div>
+                                    <small>Preço anunciado</small>
+                                    <p class="preco">R$ 475.000,00</p>
+                                </div>
+                            </div>
+
+                            <div class="carro-acoes">
+
+                                {% if ids_veiculos.get('Porsche Macan') %}
+                                <form action="{{ url_for('adicionar_carrinho', id_veiculo=ids_veiculos.get('Porsche Macan')) }}"
+                                      method="POST">
+                                    <button type="submit" class="botao botao-largo">
+                                         Adicionar ao carrinho
+                                    </button>
+                                </form>
+                                {% else %}
+                                <button type="button" class="botao botao-largo" disabled>
+                                    Veículo indisponível
+                                </button>
+                                {% endif %}
+
+                                <a class="botao botao-largo botao-secundario"
+                                   href="{{ url_for('formulario', veiculo='Porsche Macan') }}">
+                                    Tenho interesse ↗
+                                </a>
+
+                            </div>
+
+                        </div>
+                    </article>
+
+                    <!-- AUDI A4 SEDAN -->
+                    <article class="cartao-carro">
+
+                        <div class="carro-imagem">
+                            <span class="carro-etiqueta">ELEGÂNCIA</span>
+
+                            <img src="{{ url_for('static', filename='Imagens/audi.webp') }}"
+                                 alt="Audi A4 Sedan"
+                                 loading="lazy">
+                        </div>
+
+                        <div class="carro-info">
+
+                            <span class="carro-categoria">SEDÃ • AUDI</span>
+                            <h3>Audi A4 Sedan</h3>
+
+                            <p class="carro-descricao">
+                                Design marcante, painel digital e condução precisa.
+                            </p>
+
+                            <div class="carro-dados">
+                                <span>Potência</span>
+                                <strong>204 cv*</strong>
+                                <span>Motorização</span>
+                                <strong>2.0 TFSI</strong>
+                            </div>
+
+                            <div class="carro-rodape">
+                                <div>
+                                    <small>Preço anunciado</small>
+                                    <p class="preco">R$ 242.000,00</p>
+                                </div>
+                            </div>
+
+                            <div class="carro-acoes">
+
+                                {% if ids_veiculos.get('Audi A4 Sedan') %}
+                                <form action="{{ url_for('adicionar_carrinho', id_veiculo=ids_veiculos.get('Audi A4 Sedan')) }}"
+                                      method="POST">
+                                    <button type="submit" class="botao botao-largo">
+                                         Adicionar ao carrinho
+                                    </button>
+                                </form>
+                                {% else %}
+                                <button type="button" class="botao botao-largo" disabled>
+                                    Veículo indisponível
+                                </button>
+                                {% endif %}
+
+                                <a class="botao botao-largo botao-secundario"
+                                   href="{{ url_for('formulario', veiculo='Audi A4 Sedan') }}">
+                                    Tenho interesse ↗
+                                </a>
+
+                            </div>
+
+                        </div>
+                    </article>
+
+                </div>
+
+                <p class="nota-catalogo">
+                    *Confira versão, ano, especificações, disponibilidade e preço
+                    atualizado diretamente com a equipe.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- SOBRE A EMPRESA -->
+        <section class="secao secao-sobre" id="sobre">
+            <div class="container sobre-grade">
+
+                <div class="sobre-visual">
+
+                    <img src="{{ url_for('static', filename='Imagens/NVE.png') }}"
+                         alt="Logotipo principal da Nova Era Motors"
+                         class="logo-destaque">
+
+                    <span>NOVA ERA MOTORS</span>
+                    <p>Seu próximo carro começa aqui.</p>
+
+                </div>
+
+                <div class="sobre-texto">
+
+                    <span class="etiqueta">QUEM SOMOS</span>
+
+                    <h2>
+                        Mais do que carros.<br>
+                        <span class="destaque">Novas possibilidades.</span>
+                    </h2>
+
+                    <p>
+                        A Nova Era Motors tem como proposta tornar a busca
+                        pelo próximo veículo uma experiência mais simples,
+                        transparente e personalizada.
+                    </p>
+
+                    <p>
+                        Queremos entender o que você procura e apresentar opções
+                        que façam sentido para suas necessidades, seus planos
+                        e seu estilo de vida.
+                    </p>
+
+                    <a href="#contato" class="botao">
+                        Converse com nossa equipe ↗
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVIÇOS -->
+        <section class="secao" id="servicos">
+            <div class="container">
+
+                <div class="secao-cabecalho">
+
+                    <div>
+                        <span class="etiqueta">COMO PODEMOS AJUDAR</span>
+
+                        <h2>
+                            Uma experiência
+                            <span class="destaque">completa</span>
+                        </h2>
+
+                        <p>
+                            Conte com nossa equipe para conhecer as opções disponíveis.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="grade-servicos">
+
+                    <article class="servico">
+                        <span class="servico-numero">01</span>
+                        <h3>Compra de veículos</h3>
+                        <p>
+                            Encontre opções de acordo com suas preferências
+                            e necessidades.
+                        </p>
+                    </article>
+
+                    <article class="servico">
+                        <span class="servico-numero">02</span>
+                        <h3>Avaliação e negociação</h3>
+                        <p>
+                            Consulte a equipe sobre a possibilidade de negociar
+                            seu veículo.
+                        </p>
+                    </article>
+
+                    <article class="servico">
+                        <span class="servico-numero">03</span>
+                        <h3>Opções de financiamento</h3>
+                        <p>
+                            Converse com nossa equipe sobre as condições
+                            disponíveis para sua compra.
+                        </p>
+                    </article>
+
+                    <article class="servico">
+                        <span class="servico-numero">04</span>
+                        <h3>Atendimento personalizado</h3>
+                        <p>
+                            Tire suas dúvidas e receba orientação durante
+                            sua busca pelo próximo carro.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTATO -->
+        <section class="secao secao-contato" id="contato">
+            <div class="container contato-grade">
+
+                <div class="contato-texto">
+
+                    <span class="etiqueta">VAMOS CONVERSAR</span>
+
+                    <h2>
+                        O próximo capítulo começa
+                        <span class="destaque">aqui.</span>
+                    </h2>
+
+                    <p>
+                        Gostou de algum veículo ou quer saber mais sobre
+                        nossas opções? Entre em contato com a Nova Era.
+                    </p>
+
+                    <a class="botao"
+                       href="https://wa.me/5511985399786"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Chamar no WhatsApp ↗
+                    </a>
+
+                    <p>
+                        <a href="{{ url_for('formulario') }}">
+                            Ou envie uma mensagem pelo nosso formulário.
+                        </a>
+                    </p>
+
+                </div>
+
+                <div class="contato-informacoes">
+
+                    <div class="contato-item">
+                        <span>TELEFONE</span>
+                        <a href="tel:+5511985399786">
+                            (11) 98539-9786
+                        </a>
+                    </div>
+
+                    <div class="contato-item">
+                        <span>E-MAIL</span>
+                        <a href="mailto:contato@novaeraautomoveis.com.br">
+                            contato@novaeraautomoveis.com.br
+                        </a>
+                    </div>
+
+                    <div class="contato-item">
+                        <span>LOCALIZAÇÃO</span>
+                        <p>São Paulo — SP</p>
+                    </div>
+
+                    <div class="contato-item">
+                        <span>HORÁRIO DE ATENDIMENTO</span>
+                        <p>Segunda a sexta, das 09h às 20h</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+
+        <div class="container rodape-conteudo">
+
+            <a href="#inicio" class="marca marca-rodape"
+               aria-label="Nova Era Motors - Voltar ao início">
+
+                <span class="marca-simbolo">
+                    <img src="{{ url_for('static', filename='Imagens/NVE.png') }}"
+                         alt="Logotipo oficial da Nova Era Motors">
+                </span>
+
+                <span class="marca-texto">
+                    <strong>NOVA ERA</strong>
+                    <small>MOTORS</small>
+                </span>
+
+            </a>
+
+            <p>Seu próximo carro começa aqui.</p>
+
+            <a href="#inicio" class="voltar-topo">
+                Voltar ao topo ↑
+            </a>
+
+        </div>
+
+        <div class="container rodape-final">
+
+            <p>
+                &copy; 2026 Nova Era Motors. Todos os direitos reservados.
+            </p>
+
+            <p>Qualidade, confiança e novas possibilidades.</p>
+
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 80" role="img" aria-label="Mitsubishi">
+  <rect width="180" height="80" rx="10" fill="#111"/>
+  <g fill="#fff">
+    <path d="M90 8l24 20-24 20-24-20z"/>
+    <path d="M64 38l24 20-24 20-24-20z"/>
+    <path d="M116 38l24 20-24 20-24-20z"/>
+  </g>
+</svg>

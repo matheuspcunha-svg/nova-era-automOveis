@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 80" role="img" aria-label="Volkswagen">
+  <rect width="180" height="80" rx="10" fill="#111"/>
+  <circle cx="90" cy="40" r="31" fill="none" stroke="#fff" stroke-width="5"/>
+  <path d="M72 20l18 42 18-42M74 45h32" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

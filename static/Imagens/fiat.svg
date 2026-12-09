@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 80" role="img" aria-label="Fiat">
+  <rect width="180" height="80" rx="10" fill="#111"/>
+  <text x="90" y="57" text-anchor="middle" font-family="Arial, sans-serif" font-size="48" font-weight="800" font-style="italic" letter-spacing="-3" fill="#fff">FIAT</text>
+  <rect x="47" y="62" width="86" height="4" rx="2" fill="#c9a45c"/>
+</svg>

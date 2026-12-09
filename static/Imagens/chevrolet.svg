@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 80" role="img" aria-label="Chevrolet">
+  <rect width="180" height="80" rx="10" fill="#111"/>
+  <path d="M34 31h112l-12 18H22z" fill="#c9a45c"/>
+  <path d="M56 26h68l-10 28H46z" fill="#fff"/>
+  <path d="M34 31h112l-12 18H22z" fill="#c9a45c"/>
+  <path d="M72 29h36l-5 22H67z" fill="#111"/>
+</svg>
